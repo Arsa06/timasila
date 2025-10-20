@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Beverages</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-container">
+    <h1>Beverages</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html" class="cart-btn">🛒 Cart</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="product-list">
+    <div class="product-card">
+      <img src="https://tse1.mm.bing.net/th/id/OIP._P2F1LOIxFsfhtcOM7lOrAHaE8" alt="Juice">
+      <h3>Fruit Juice</h3>
+      <p><strong>Price:</strong> $2.50</p>
+      <button onclick="buy('Fruit Juice')">Buy</button>
+      <button class="add-btn" data-name="Fruit Juice" data-price="2.50">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://tse2.mm.bing.net/th/id/OIP._3kQCVVN-sY3CN5Rx5gX5AHaE8" alt="Coffee">
+      <h3>Coffee</h3>
+      <p><strong>Price:</strong> $3.20</p>
+      <button onclick="buy('Coffee')">Buy</button>
+      <button class="add-btn" data-name="Coffee" data-price="3.20">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.hvZp7jQJjZLRv6MQk2tSWAHaE8" alt="Water">
+      <h3>Mineral Water</h3>
+      <p><strong>Price:</strong> $1.00</p>
+      <button onclick="buy('Mineral Water')">Buy</button>
+      <button class="add-btn" data-name="Mineral Water" data-price="1.00">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  function buy(product) {
+    alert(`${product} purchased successfully!`);
+  }
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.name;
+      const price = btn.dataset.price;
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    });
+  });
+</script>
+</body>
+</html>

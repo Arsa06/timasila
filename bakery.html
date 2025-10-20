@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Bakery Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-container">
+    <h1>Bakery</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html" class="cart-btn">🛒 Cart</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="product-list">
+
+    <div class="product-card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.I7eW3k3eMxyQ9Q7Gd3iT6gHaE8" alt="Bread">
+      <h3>Bread</h3>
+      <p><strong>Price:</strong> $2.99</p>
+      <button onclick="buy('Bread')">Buy</button>
+      <button class="add-btn" data-name="Bread" data-price="2.99">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.lF9J_T3SmKbr3XhJ9zC8GAHaE8" alt="Croissant">
+      <h3>Croissant</h3>
+      <p><strong>Price:</strong> $3.49</p>
+      <button onclick="buy('Croissant')">Buy</button>
+      <button class="add-btn" data-name="Croissant" data-price="3.49">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.X7dL1e0AdYdHYUGC1P0k8gHaE8" alt="Cake">
+      <h3>Cake</h3>
+      <p><strong>Price:</strong> $5.99</p>
+      <button onclick="buy('Cake')">Buy</button>
+      <button class="add-btn" data-name="Cake" data-price="5.99">Add to Cart</button>
+    </div>
+
+  </section>
+</main>
+
+<footer>
+  <p>Follow us: 
+    <a href="https://instagram.com">Instagram</a> | 
+    <a href="https://facebook.com">Facebook</a> | 
+    <a href="https://twitter.com">Twitter</a>
+  </p>
+</footer>
+
+<script>
+  function buy(product) {
+    alert(`${product} purchased successfully!`);
+  }
+
+  const addButtons = document.querySelectorAll('.add-btn');
+  addButtons.forEach(button => {
+    button.addEventListener('click', () => {
+      const name = button.getAttribute('data-name');
+      const price = button.getAttribute('data-price');
+
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+
+      alert(`${name} added to cart!`);
+    });
+  });
+</script>
+
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Milk Products</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-container">
+    <h1>Dairy Products</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html" class="cart-btn">🛒 Cart</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="product-list">
+    <div class="product-card">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.nLdyR0w4k0ZibEM1ALjF2wHaE8" alt="Milk">
+      <h3>Fresh Milk</h3>
+      <p><strong>Price:</strong> $3.50</p>
+      <button onclick="buy('Fresh Milk')">Buy</button>
+      <button class="add-btn" data-name="Fresh Milk" data-price="3.50">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://tse4.mm.bing.net/th/id/OIP.qkZXAhnAr7xkzv6Xb8UgswHaE8" alt="Cheese">
+      <h3>Cheese</h3>
+      <p><strong>Price:</strong> $4.99</p>
+      <button onclick="buy('Cheese')">Buy</button>
+      <button class="add-btn" data-name="Cheese" data-price="4.99">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://tse3.mm.bing.net/th/id/OIP.n4qKh4rCrCpvX7U0zBhFPwHaE8" alt="Yogurt">
+      <h3>Yogurt</h3>
+      <p><strong>Price:</strong> $2.99</p>
+      <button onclick="buy('Yogurt')">Buy</button>
+      <button class="add-btn" data-name="Yogurt" data-price="2.99">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  function buy(product) {
+    alert(`${product} purchased successfully!`);
+  }
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.name;
+      const price = btn.dataset.price;
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    });
+  });
+</script>
+</body>
+</html>

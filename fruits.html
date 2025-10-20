@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fruits</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="header-container">
+    <h1>Fresh Fruits</h1>
+    <nav>
+      <ul class="nav-menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="cart.html" class="cart-btn">🛒 Cart</a></li>
+        <li><a href="registration.html" class="register-btn">Register</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="product-list">
+    <div class="product-card">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.nKkm0wnm9J-Ko2rny3mAzAHaIo?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Apple">
+      <h3>Apple</h3>
+      <p><strong>Price:</strong> $1.50</p>
+      <button onclick="buy('Apple')">Buy</button>
+      <button class="add-btn" data-name="Apple" data-price="1.50">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://th.bing.com/th/id/R.7eae9530d9d48069ab5829a3ac4e96b1?rik=TxpU1XqrexrBgw&riu=http%3a%2f%2f3.bp.blogspot.com%2f-jjH9jWQIuhk%2fVGrBXQjmupI%2fAAAAAAAAzfA%2fm9NrajM76Wk%2fs1600%2fBenefits%252BAnd%252BNutrition%252BOf%252BBanana%252BFor%252BHealth%252B(4).jpg&ehk=yxTQzi66LPi2%2bklQ7Vbr%2bYgyGDSdlG0OvxEF19v2tkM%3d&risl=&pid=ImgRaw&r=0" alt="Banana">
+      <h3>Banana</h3>
+      <p><strong>Price:</strong> $1.20</p>
+      <button onclick="buy('Banana')">Buy</button>
+      <button class="add-btn" data-name="Banana" data-price="1.20">Add to Cart</button>
+    </div>
+
+    <div class="product-card">
+      <img src="https://tse2.mm.bing.net/th/id/OIP.Mfv2AgNkFD_HvRZMlUmhygHaE7?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Mango">
+      <h3>Mango</h3>
+      <p><strong>Price:</strong> $2.80</p>
+      <button onclick="buy('Mango')">Buy</button>
+      <button class="add-btn" data-name="Mango" data-price="2.80">Add to Cart</button>
+    </div>
+  </section>
+</main>
+
+<script>
+  function buy(product) {
+    alert(`${product} purchased successfully!`);
+  }
+  document.querySelectorAll('.add-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const name = btn.dataset.name;
+      const price = btn.dataset.price;
+      let cart = JSON.parse(localStorage.getItem('cart')) || [];
+      cart.push({ name, price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      alert(`${name} added to cart!`);
+    });
+  });
+</script>
+</body>
+</html>

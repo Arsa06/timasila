@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Fast Food</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <div class="header-container">
+      <h1>Fast Food Menu</h1>
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="index.html">Home</a></li>
+          <li><a href="products.html">Products</a></li>
+          <li><a href="registration.html" class="register-btn">Register</a></li>
+          <li><a href="cart.html" class="cart-btn">🛒 Cart</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="product-list">
+      <div class="product-card">
+        <img src="https://tse3.mm.bing.net/th/id/OIP.xEGSC68jWmo76beXjrvP4wHaHa?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Burger">
+        <h3>Burger</h3>
+        <p><strong>Price:</strong> $6.99</p>
+        <button class="buy-btn" onclick="alert('Burger purchased!')">Buy</button>
+        <button class="add-btn" data-name="Burger" data-price="6.99">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://th.bing.com/th/id/OIP.VkZoqPxg7ydITTjLFRGPKgHaE8?w=259&h=180&c=7&r=0&o=7&cb=12&dpr=1.7&pid=1.7&rm=3" alt="Pizza">
+        <h3>Pizza</h3>
+        <p><strong>Price:</strong> $8.49</p>
+        <button class="buy-btn" onclick="alert('Pizza purchased!')">Buy</button>
+        <button class="add-btn" data-name="Pizza" data-price="8.49">Add to Cart</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://tse4.mm.bing.net/th/id/OIP.cOiUqe84m90EJQ1-VSy9swAAAA?cb=12&rs=1&pid=ImgDetMain&o=7&rm=3" alt="Sushi">
+        <h3>Sushi</h3>
+        <p><strong>Price:</strong> $10.99</p>
+        <button class="buy-btn" onclick="alert('Sushi purchased!')">Buy</button>
+        <button class="add-btn" data-name="Sushi" data-price="10.99">Add to Cart</button>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>
+      Follow us:
+      <a href="https://instagram.com" target="_blank">Instagram</a> |
+      <a href="https://facebook.com" target="_blank">Facebook</a> |
+      <a href="https://twitter.com" target="_blank">Twitter</a>
+    </p>
+  </footer>
+
+  <script>
+
+    const buttons = document.querySelectorAll('.add-btn');
+
+    buttons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const name = btn.dataset.name;
+        const price = btn.dataset.price;
+
+        let cart = JSON.parse(localStorage.getItem('cart')) || [];
+
+   
+        cart.push({ name, price });
+
+        localStorage.setItem('cart', JSON.stringify(cart));
+
+        alert(`${name} added to cart!`);
+      });
+    });
+  </script>
+</body>
+</html>
